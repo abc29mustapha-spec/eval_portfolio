@@ -92,7 +92,39 @@ class ProjectController extends Controller
      */
     public function update(ProjectRequest $request, Project $project): RedirectResponse
     {
-        // TODO
+        // Gestion de l'image uploadée
+        if ($request->hasFile('image')) {
+            if ($project->image) {
+                \Storage::disk('public')->delete($project->image);
+            }
+            $project->image = $request->file('image')->store('projects', 'public');
+        }
+
+        $project->update([
+            'image'        => $project->image,
+            'github_url'   => $request->input('github_url'),
+            'demo_url'     => $request->input('demo_url'),
+            'technologies' => $this->parseTechnologies($request->input('technologies')),
+            'is_featured'  => $request->boolean('is_featured'),
+            'is_published' => $request->boolean('is_published'),
+            'order'        => $request->input('order', 0),
+        ]);
+
+        // Mise à jour des traductions (fr + en)
+        foreach (['fr', 'en'] as $locale) {
+            $project->translations()->updateOrCreate(
+                ['locale' => $locale],
+                [
+                    'title'             => $request->input("translations.{$locale}.title"),
+                    'short_description' => $request->input("translations.{$locale}.short_description"),
+                    'description'       => $request->input("translations.{$locale}.description"),
+                ]
+            );
+        }
+
+        return redirect()
+            ->route('admin.projects.index')
+            ->with('success', __('admin.project_updated'));
     }
 
     /**
