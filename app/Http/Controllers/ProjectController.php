@@ -29,6 +29,6 @@ class ProjectController extends Controller
             ->where('slug', $slug)
             ->firstOrFail();
 
-        return view('projects.show', compact('projects'));
+        return view('projects.show', compact('project'));
     }
 }
