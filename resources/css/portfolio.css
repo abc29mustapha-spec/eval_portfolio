@@ -706,6 +706,12 @@ html:not([data-theme]) .theme-toggle__sun { display: none; }
    SKILLS
    ============================================================ */
 
+.skills__categories {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--sp-6);
+}
+
 .skills__category {
     background-color: var(--clr-bg-card);
     border: 1px solid var(--clr-border);
@@ -1050,6 +1056,8 @@ html:not([data-theme]) .theme-toggle__sun { display: none; }
     .about__image-wrapper { display: none; }
 
     .contact__grid { grid-template-columns: 1fr; gap: var(--sp-10); }
+
+    .skills__categories { grid-template-columns: repeat(2, 1fr); }
 }
 
 /* ============================================================
@@ -1060,6 +1068,8 @@ html:not([data-theme]) .theme-toggle__sun { display: none; }
     :root { --section-py: var(--sp-16); }
 
     .nav__hamburger { display: flex; }
+
+    .skills__categories { grid-template-columns: 1fr; }
 
     .nav__list {
         position: fixed;
