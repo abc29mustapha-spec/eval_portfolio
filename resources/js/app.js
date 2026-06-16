@@ -52,6 +52,7 @@ function initHamburger() {
         document.body.style.overflow = '';
     };
 
+    hamburger.addEventListener('click', open);
     $$('.nav__link', navList).forEach(link => link.addEventListener('click', close));
     document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
     document.addEventListener('click', e => {
